@@ -1,0 +1,320 @@
+{% extends 'ecom/customer_base.html' %}
+{% load static %}
+
+{% block content %}
+<style media="screen">
+  /* --- Structural Framework Override --- */
+  body {
+    background-color: #f0f8ff; /* Aliceblue framework background */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .orders-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .page-header {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #3e454c;
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* --- Unified Modern Order Progress Layout Cards --- */
+  .order-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .order-card-body {
+    padding: 2rem;
+  }
+
+  /* Flex Data Info Grid Layout */
+  .order-data-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .data-col {
+    flex: 1 1 280px;
+  }
+
+  /* Product Details Render Array */
+  .itemside {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .img-container img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #edf2f7;
+  }
+
+  .product-meta p {
+    margin: 0;
+    font-size: 14px;
+    color: #4a5568;
+    line-height: 1.5;
+  }
+
+  .product-meta .prod-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 4px;
+  }
+
+  /* Badge Accent Label Blocks */
+  .status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  
+  .badge-pending { background-color: #e2e8f0; color: #4a5568; }
+  .badge-delivered { background-color: #c6f6d5; color: #22543d; }
+  .badge-transit { background-color: #feebc8; color: #744210; }
+  .badge-confirmed { background-color: #bee3f8; color: #2b6cb0; }
+
+  /* --- Action Button Designs --- */
+  .btn-invoice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #3e454c;
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+    margin-top: 0.5rem;
+  }
+
+  .btn-invoice:hover {
+    background-color: #2d3237;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  /* --- Pure CSS Interactive Tracking Pipeline --- */
+  .track-pipeline {
+    position: relative;
+    background-color: #e2e8f0;
+    height: 6px;
+    display: flex;
+    margin: 3rem 0 1rem 0;
+    border-radius: 3px;
+  }
+
+  .track-pipeline .step {
+    flex-grow: 1;
+    width: 25%;
+    position: relative;
+    text-align: center;
+  }
+
+  .track-pipeline .step::before {
+    height: 6px;
+    position: absolute;
+    content: "";
+    width: 100%;
+    left: -50%;
+    top: 0;
+    background-color: #e2e8f0;
+    z-index: 1;
+    transition: background-color 0.4s ease;
+  }
+
+  .track-pipeline .step:first-child::before {
+    display: none;
+  }
+
+  .track-pipeline .step.active::before {
+    background-color: #ff4500; /* Connected Red-Orange accent progress bar line */
+  }
+
+  .track-pipeline .icon-node {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #a0aec0;
+    position: relative;
+    top: -15px;
+    z-index: 2;
+    transition: background 0.4s ease, color 0.4s ease;
+    font-size: 14px;
+    box-shadow: 0 0 0 4px #ffffff;
+  }
+
+  .track-pipeline .step.active .icon-node {
+    background: #ff4500; /* Vibrant Red-Orange Theme Fill */
+    color: #ffffff;
+  }
+
+  .track-pipeline .step-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #718096;
+    margin-top: -4px;
+    transition: color 0.3s ease;
+  }
+
+  .track-pipeline .step.active .step-label {
+    color: #1a202c;
+    font-weight: 600;
+  }
+
+  /* Responsive Display Directives */
+  @media (max-width: 768px) {
+    .track-pipeline {
+      flex-direction: column;
+      height: auto;
+      background-color: transparent;
+      padding-left: 20px;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .track-pipeline .step {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .track-pipeline .step::before {
+      height: 100%;
+      width: 4px;
+      left: 16px;
+      top: -100%;
+    }
+    .track-pipeline .icon-node {
+      top: 0;
+    }
+    .track-pipeline .step-label {
+      margin-top: 0;
+    }
+  }
+</style>
+
+<div class="orders-container">
+  <h1 class="page-header">My Orders / Tracking</h1>
+
+  {% for products, order in data %}
+    <article class="order-card">
+      <div class="order-card-body">
+        
+        <div class="order-data-grid">
+          <!-- Product Information Grid Block -->
+          <div class="data-col">
+            {% for product in products %}
+              <div class="itemside">
+                <div class="img-container">
+                  <img src="{% static product.product_image.url %}" alt="{{ product.name }}">
+                </div>
+                <div class="product-meta">
+                  <div class="prod-name">{{ product.name }}</div>
+                  <p>{{ product.description|truncatewords:10 }}</p>
+                  <p><strong>Price:</strong> ${{ product.price }}</p>
+                </div>
+              </div>
+              
+              <!-- Action Button Block scoped inside product verification metrics -->
+              <a href="{% url 'download-invoice' order.id product.id %}" class="btn-invoice">
+                <i class="fa fa-file-pdf-o"></i> Download Invoice
+              </a>
+            {% endfor %}
+          </div>
+
+          <!-- Shipping Target Parameters -->
+          <div class="data-col">
+            <p><strong>Shipment Address:</strong></p>
+            <p style="color: #4a5568; line-height: 1.6;">{{ order.address }}</p>
+          </div>
+
+          <!-- Live Fulfillment Engine Status Block -->
+          <div class="data-col" style="text-align: right;">
+            <p><strong>Order Status:</strong></p>
+            <div>
+              {% if order.status == 'Pending' %}
+                <span class="status-badge badge-pending">{{ order.status }}</span>
+              {% elif order.status == 'Delivered' %}
+                <span class="status-badge badge-delivered">{{ order.status }}</span>
+              {% elif order.status == 'Out for Delivery' %}
+                <span class="status-badge badge-transit">{{ order.status }}</span>
+              {% else %}
+                <span class="status-badge badge-confirmed">{{ order.status }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #edf2f7; margin: 2rem 0;">
+
+        <!-- Active Tracking Progress Bar Component -->
+        <div class="track-pipeline">
+          
+          <!-- Step 1: Pending Check -->
+          <div class="step active">
+            <span class="icon-node"><i class="fa fa-spinner"></i></span>
+            <span class="step-label">Order Pending</span>
+          </div>
+
+          <!-- Step 2: Confirmed Check -->
+          <div class="step {% if order.status == 'Order Confirmed' or order.status == 'Out for Delivery' or order.status == 'Delivered' %}active{% endif %}">
+            <span class="icon-node"><i class="fa fa-check"></i></span>
+            <span class="step-label">Confirmed</span>
+          </div>
+
+          <!-- Step 3: Logistics Transit Check -->
+          <div class="step {% if order.status == 'Out for Delivery' or order.status == 'Delivered' %}active{% endif %}">
+            <span class="icon-node"><i class="fa fa-truck"></i></span>
+            <span class="step-label">On The Way</span>
+          </div>
+
+          <!-- Step 4: Final Fulfillment Delivery Check -->
+          <div class="step {% if order.status == 'Delivered' %}active{% endif %}">
+            <span class="icon-node"><i class="fa fa-home"></i></span>
+            <span class="step-label">Delivered</span>
+          </div>
+
+        </div>
+
+      </div>
+    </article>
+  {% empty %}
+    <div style="text-align: center; padding: 4rem 1rem; color: #718096;">
+      <i class="fa fa-cube" style="font-size: 3rem; margin-bottom: 1rem; color: #cbd5e0;"></i>
+      <p>You haven't placed any orders yet.</p>
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock content %}

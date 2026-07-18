@@ -1,0 +1,192 @@
+{% extends 'ecom/customer_base.html' %}
+{% load static %}
+{% block content %}
+
+<style media="screen">
+  /* --- Structural View Framework --- */
+  body {
+    background-color: #f0f8ff; /* Cohesive Aliceblue Backdrop */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .profile-viewport {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh; /* Perfectly handles vertical spacing without stacking <br> tags */
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+  }
+
+  /* --- Integrated Profile Card Cardboard Design --- */
+  .profile-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    max-width: 550px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Dynamic Accent Card Header */
+  .profile-card-header {
+    background: linear-gradient(135deg, #3e454c 0%, #2d3237 100%);
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .avatar-frame {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background-color: #ffffff;
+  }
+
+  /* Core Context Data Body */
+  .profile-card-body {
+    padding: 2rem;
+  }
+
+  .profile-title {
+    text-align: center;
+    margin: 0 0 1.5rem 0;
+    font-size: 1.5rem;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Data Rows Array Layout */
+  .profile-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf2f7;
+  }
+
+  .profile-info-row:last-of-type {
+    border-bottom: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .profile-info-row .info-icon {
+    color: #ff4500; /* Signature theme accent color matching navigation components */
+    font-size: 16px;
+    width: 24px;
+    margin-top: 2px;
+    text-align: center;
+  }
+
+  .profile-info-row .info-content {
+    flex: 1;
+    font-size: 15px;
+    color: #2d3748;
+    line-height: 1.5;
+  }
+
+  .profile-info-row .info-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #a0aec0;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+  }
+
+  /* --- Interactive Microaction Call to Actions --- */
+  .btn-profile-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background-color: #ff4500; /* Vibrant theme core Red-Orange trigger color */
+    color: #ffffff;
+    border: none;
+    padding: 0.85rem;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+    box-shadow: 0 4px 12px rgba(255, 69, 0, 0.2);
+  }
+
+  .btn-profile-action:hover {
+    background-color: #e03d00;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .btn-profile-action:active {
+    transform: scale(0.99);
+  }
+
+  .btn-profile-action span {
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.2s ease;
+  }
+
+  .btn-profile-action:hover span {
+    transform: translateX(4px);
+  }
+</style>
+
+<div class="profile-viewport">
+  <div class="profile-card">
+    
+    <!-- Visual Image Profile Focus Mask -->
+    <div class="profile-card-header">
+      <img src="{% static customer.profile_pic.url %}" alt="Profile Picture" class="avatar-frame" />
+    </div>
+
+    <!-- User Information Matrix Array -->
+    <div class="profile-card-body">
+      <h2 class="profile-title" style="color: #1a202c; margin-bottom: 1.5rem;">Customer Profile</h2>
+
+      <!-- Row 1: Username Identity -->
+      <div class="profile-info-row">
+        <div class="info-icon"><i class="fa fa-user"></i></div>
+        <div class="info-content">
+          <span class="info-label">Username</span>
+          <strong>{{ request.user }}</strong>
+        </div>
+      </div>
+
+      <!-- Row 2: Location Matrix Mapping -->
+      <div class="profile-info-row">
+        <div class="info-icon"><i class="fa fa-map-marker"></i></div>
+        <div class="info-content">
+          <span class="info-label">Shipping Address</span>
+          <span>{{ customer.address }}</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Telephony Comms Entry -->
+      <div class="profile-info-row">
+        <div class="info-icon"><i class="fa fa-phone"></i></div>
+        <div class="info-content">
+          <span class="info-label">Contact Number</span>
+          <span>{{ customer.mobile }}</span>
+        </div>
+      </div>
+
+      <!-- User Information Edit Anchor Node -->
+      <a href="/edit-profile" class="btn-profile-action">
+        Edit Profile Information <span><i class="fa fa-arrow-right" style="font-size: 12px;"></i></span>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock content %}

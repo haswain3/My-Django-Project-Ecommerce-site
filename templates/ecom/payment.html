@@ -1,0 +1,265 @@
+{% extends 'ecom/customer_base.html' %}
+{% load static %}
+
+{% block content %}
+<style media="screen">
+  /* --- Structural View Framework --- */
+  body {
+    background-color: #f0f8ff; /* Cohesive Aliceblue Application Backdrop */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .payment-viewport {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 75vh;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+  }
+
+  /* --- Sandbox Environment Alert Notification --- */
+  .demo-badge-alert {
+    background-color: #feebc8;
+    border: 1px solid #fbd38d;
+    color: #c05621;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  }
+
+  /* --- Integrated Credit Card Vault Interface Panel --- */
+  .payment-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    max-width: 480px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .payment-card-header {
+    background-color: #3e454c; /* Signature Dark Charcoal Shield Header */
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .payment-card-title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .remember-vault-label {
+    color: #cbd5e0;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .remember-vault-label input {
+    margin: 0;
+    accent-color: #ff4500;
+  }
+
+  .payment-card-body {
+    padding: 2rem;
+  }
+
+  /* --- Input Matrix Field Array --- */
+  .payment-form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .payment-form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #718096;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-icon-wrapper .form-control {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #2d3748;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input-icon-wrapper .form-control:focus {
+    border-color: #ff4500;
+    box-shadow: 0 0 0 3px rgba(255, 69, 0, 0.15);
+  }
+
+  .input-icon-wrapper .input-inline-glyph {
+    position: absolute;
+    right: 14px;
+    color: #a0aec0;
+    font-size: 14px;
+  }
+
+  .grid-split-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .grid-split-row .flex-col {
+    flex: 1;
+  }
+
+  /* --- Dynamic Total Ledger Summary Section --- */
+  .invoice-summary-bar {
+    background-color: #f7fafc;
+    border: 1px dashed #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+
+  .invoice-summary-bar span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a5568;
+  }
+
+  .invoice-summary-bar .price-tag {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ff4500; /* Distinct Red-Orange Total pricing indicator */
+  }
+
+  /* --- Action Button Interface Core --- */
+  .btn-submit-payment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background-color: #ff4500; /* Theme Accent Color Fill */
+    color: #ffffff;
+    border: none;
+    padding: 0.85rem;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+    box-shadow: 0 4px 12px rgba(255, 69, 0, 0.2);
+  }
+
+  .btn-submit-payment:hover {
+    background-color: #e03d00;
+  }
+
+  .btn-submit-payment:active {
+    transform: scale(0.99);
+  }
+</style>
+
+<div class="payment-viewport">
+  
+  <!-- Environment Integrity Alert Node -->
+  <div class="demo-badge-alert">
+    <i class="fa fa-flask" style="font-size: 14px;"></i> Sandbox Mode: This is a demo gateway execution environment.
+  </div>
+
+  <!-- Main Processing Component Box -->
+  <div class="payment-card">
+    <div class="payment-card-header">
+      <h2 class="payment-card-title">Payment Details</h2>
+      <label class="remember-vault-label">
+        <input type="checkbox" id="rememberVault"> Remember Card
+      </label>
+    </div>
+
+    <div class="payment-card-body">
+      <!-- Target Action Form Frame redirection engine setup -->
+      <form role="form" method="post" action="/payment-success">
+        {% csrf_token %}
+        
+        <!-- Field 1: PAN Mask Configuration -->
+        <div class="payment-form-group">
+          <label for="cardNumber">Card Number</label>
+          <div class="input-icon-wrapper">
+            <input type="text" class="form-control" id="cardNumber" placeholder="xxxx xxxx xxxx xxxx" required autofocus maxlength="19" autocomplete="cc-number" />
+            <span class="input-inline-glyph"><i class="fa fa-lock"></i></span>
+          </div>
+        </div>
+
+        <!-- Multi-Column Split Row Fields -->
+        <div class="grid-split-row">
+          <!-- Field 2: Expiration Month Matrix element -->
+          <div class="flex-col payment-form-group">
+            <label for="expityMonth">Expiration Month</label>
+            <div class="input-icon-wrapper">
+              <input type="text" class="form-control" id="expityMonth" placeholder="MM" required maxlength="2" />
+            </div>
+          </div>
+
+          <!-- Field 3: Expiration Year Matrix element -->
+          <div class="flex-col payment-form-group">
+            <label for="expityYear">Expiration Year</label>
+            <div class="input-icon-wrapper">
+              <input type="text" class="form-control" id="expityYear" placeholder="YY" required maxlength="2" />
+            </div>
+          </div>
+
+          <!-- Field 4: Security Parameter CVV Field -->
+          <div class="flex-col payment-form-group">
+            <label for="cvCode">CV Code</label>
+            <div class="input-icon-wrapper">
+              <input type="password" class="form-control" id="cvCode" placeholder="***" required maxlength="4" autocomplete="cc-csc" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Dynamic Pricing Ledger Cardboard Node -->
+        <div class="invoice-summary-bar">
+          <span>Final Amount Due:</span>
+          <span class="price-tag">${{ total }}</span>
+        </div>
+
+        <!-- Form Commit Button Target Interface Element -->
+        <button type="submit" class="btn-submit-payment">
+          <i class="fa fa-credit-card"></i> Process Secure Payment
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>
+{% endblock content %}

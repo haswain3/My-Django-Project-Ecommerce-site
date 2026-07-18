@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Ecommerce</title>
+
+  <!-- Bootstrap & UI Core Assets -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f0f8ff; /* Clean cohesive Aliceblue backdrop */
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* --- Brand Core Structural Navbar Container --- */
+    #navbar {
+      background-color: #3e454c; /* Deep slate base */
+      padding: 12px 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-flex-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    /* Brand Logo Typography */
+    .nav-brand-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .nav-brand-title a {
+      color: #ffffff !important;
+      text-decoration: none !important;
+      transition: color 0.15s ease;
+    }
+
+    .nav-brand-title a:hover {
+      color: #ff4500 !important;
+    }
+
+    /* --- Search Module Construction --- */
+    .search-form-container {
+      flex-grow: 1;
+      max-width: 580px;
+    }
+
+    .search-input-group {
+      display: flex;
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-input {
+      flex-grow: 1;
+      height: 42px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      outline: none;
+      font-size: 14px;
+      color: #2d3748;
+      background-color: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+
+    .navbar-input:focus {
+      border-color: #ff4500;
+    }
+
+    .navbar-button {
+      background-color: #ff4500; /* Distinct Red-Orange theme focal accent */
+      border: none;
+      width: 52px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .navbar-button:hover {
+      background-color: #e03d00;
+    }
+
+    .navbar-button svg {
+      fill: #ffffff;
+      width: 16px;
+      height: 16px;
+    }
+
+    /* --- Right Navigation Action Links --- */
+    .right-actions-pane {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .upper-links-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .links {
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none !important;
+      transition: color 0.15s ease;
+    }
+
+    .links:hover {
+      color: #ff4500;
+    }
+
+    /* --- Premium Interactive Checkout Cart Trigger --- */
+    .cart-button {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0 16px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cart-button:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: #ff4500;
+    }
+
+    .cart-svg {
+      width: 16px;
+      height: 16px;
+      fill: #ffffff;
+    }
+
+    .item-number {
+      border-radius: 4px;
+      background-color: #ff4500; /* Distinct badge highlight colors */
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      min-width: 20px;
+      text-align: center;
+      line-height: 14px;
+    }
+
+    /* Mobile Adaptability Rules */
+    @media (max-width: 768px) {
+      .nav-flex-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .search-form-container {
+        max-width: 100%;
+        order: 3;
+      }
+      .right-actions-pane {
+        justify-content: space-between;
+        order: 2;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="navbar">
+    <div class="container">
+      <div class="nav-flex-wrapper">
+        
+        <!-- Brand Platform Identity -->
+        <h2 class="nav-brand-title">
+          <a href="/">Simple Ecommerce</a>
+        </h2>
+
+        <!-- Optimized Functional Search Bar Element -->
+        <div class="search-form-container">
+          <form action="/search" method="get" style="margin: 0;">
+            <div class="search-input-group">
+              <input class="navbar-input" type="search" placeholder="Search for products, brands and more..." name="query" id="query" required>
+              <button class="navbar-button" type="submit" aria-label="Submit Search">
+                <svg viewBox="0 0 16 16">
+                  <path d="M11.618 9.897l4.224 4.212c.092.09.1.23.02.312l-1.464 1.46c-.08.08-.222.072-.314-.02L9.868 11.66M6.486 10.9c-2.42 0-4.38-1.955-4.38-4.367 0-2.413 1.96-4.37 4.38-4.37s4.38 1.957 4.38 4.37c0 2.412-1.96 4.368-4.38 4.368m0-10.834C2.904.066 0 2.96 0 6.533 0 10.105 2.904 13 6.486 13s6.487-2.895 6.487-6.467c0-3.572-2.905-6.467-6.487-6.467"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- System Routing Options & Cart Anchor -->
+        <div class="right-actions-pane">
+          <ul class="upper-links-list">
+            <li><a class="links" href="/my-order"><i class="fa fa-truck"></i> Track Orders</a></li>
+            <li><a class="links" href="/my-profile"><i class="fa fa-user"></i> Profile</a></li>
+            <li><a class="links" href="/logout"><i class="fa fa-sign-out"></i> Logout</a></li>
+          </ul>
+
+          <a class="cart-button" href="/cart">
+            <svg class="cart-svg" viewBox="0 0 16 16">
+              <path d="M15.32 2.405H4.887C3 2.405 2.46.805 2.46.805L2.257.21C2.208.085 2.083 0 1.946 0H.336C.1 0-.064.24.024.46l.644 1.945L3.11 9.767c.047.137.175.23.32.23h8.418l-.493 1.958H3.768l.002.003c-.017 0-.033-.003-.05-.003-1.06 0-1.92.86-1.92 1.92s.86 1.92 1.92 1.92c.99 0 1.805-.75 1.91-1.712l5.55.076c.12.922.91 1.636 1.867 1.636 1.04 0 1.885-.844 1.885-1.885 0-.866-.584-1.593-1.38-1.814l2.423-8.832c.12-.433-.206-.86-.655-.86"></path>
+            </svg>
+            <span>Cart</span>
+            <span class="item-number">{{ product_count_in_cart }}</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>

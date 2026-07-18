@@ -1,0 +1,196 @@
+{% extends 'ecom/admin_base.html' %}
+{% load static %}
+{% block content %}
+
+
+<head>
+  <!-- Maintained consistency with your Bootstrap 3 framework dependencies while restructuring layout styles -->
+  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+  <style media="screen">
+    /* General Document Alignment Context */
+    body {
+      background-color: #f0f8ff; /* Cohesive Aliceblue backdrop */
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #2d3748;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:link {
+      text-decoration: none;
+    }
+
+    /* Structured Card Container for Orders Dashboard */
+    .inventory-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #ff4500; /* Core Red-Orange accent border anchor */
+      border-radius: 8px;
+      margin-top: 3rem;
+      margin-bottom: 5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+    }
+
+    /* Clean Card Title */
+    .inventory-card-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .inventory-card-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1a202c;
+      letter-spacing: -0.01em;
+      text-align: left; /* Aligned standard table structure */
+    }
+
+    /* Overhauling Table Rows & Column Alignment */
+    .inventory-table {
+      margin-bottom: 0 !important;
+      border: none !important;
+    }
+
+    .inventory-table thead tr {
+      background-color: #f7fafc;
+    }
+
+    .inventory-table th {
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #718096;
+      border-bottom: 2px solid #e2e8f0 !important;
+      padding: 1.25rem 2rem !important;
+    }
+
+    .inventory-table td {
+      padding: 1.25rem 2rem !important;
+      vertical-align: middle !important;
+      font-size: 0.95rem;
+      color: #4a5568;
+      border-top: 1px solid #edf2f7 !important;
+    }
+
+    /* Micro Product Thumbnail Frame */
+    .product-thumb {
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background-color: #f7fafc;
+    }
+
+    /* Dynamic Badges for Status Displays */
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 50px;
+      text-transform: capitalize;
+    }
+    
+    /* Fallback generic styling for current active order states */
+    .status-active {
+      background-color: rgba(255, 69, 0, 0.08);
+      color: #ff4500;
+    }
+
+    /* Refactored Minimal Utility Row Action Controls */
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-right: 0.5rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .action-edit {
+      background-color: rgba(255, 69, 0, 0.08);
+      color: #ff4500;
+    }
+
+    .action-edit:hover {
+      background-color: #ff4500;
+      color: #ffffff;
+    }
+
+    .action-delete {
+      background-color: #fff5f5;
+      color: #e53e3e;
+    }
+
+    .action-delete:hover {
+      background-color: #e53e3e;
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<div class="container">
+  <div class="inventory-card">
+    <div class="inventory-card-header">
+      <h2>Total Orders</h2>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table table-hover inventory-table" id="dev-table">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Contact</th>
+            <th>Shipping Address</th>
+            <th>Product</th>
+            <th>Image</th>
+            <th>Status</th>
+            <th style="width: 120px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product, customer, order in data %}
+          <tr>
+            <!-- Customer loop sequence data block extraction -->
+            {% for c in customer %}
+              <td style="font-weight: 500; color: #1a202c;">{{ c.get_name }}</td>
+              <td>{{ c.mobile }}</td>
+              <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                {{ order.address }}
+              </td>
+            {% endfor %}
+
+            <!-- Product and Order sequence data block extraction -->
+            {% for p in product %}
+              <td style="font-weight: 500; color: #1a202c;">{{ p.name }}</td>
+              <td>
+                <img src="{% static p.product_image.url %}" alt="Product image resource" height="40" width="40" class="product-thumb" />
+              </td>
+              <td>
+                <span class="status-badge status-active">{{ order.status }}</span>
+              </td>
+              <td>
+                <a class="action-link action-edit" href="{% url 'update-order' order.id %}">
+                  <span class="glyphicon glyphicon-edit"></span>
+                </a>
+                <a class="action-link action-delete" href="{% url 'delete-order' order.id %}">
+                  <span class="glyphicon glyphicon-trash"></span>
+                </a>
+              </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

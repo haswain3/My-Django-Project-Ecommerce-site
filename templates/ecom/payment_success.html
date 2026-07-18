@@ -1,0 +1,122 @@
+{% extends 'ecom/customer_base.html' %}
+{% load static %}
+
+{% block content %}
+<style media="screen">
+  .success-container {
+    max-width: 480px;
+    margin: 60px auto;
+    padding: 40px 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    text-align: center;
+  }
+
+  /* Animated/Scalable Inline Success Circle */
+  .success-icon-box {
+    width: 80px;
+    height: 80px;
+    background-color: rgba(255, 69, 0, 0.1); /* Soft Red-Orange Tint */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px auto;
+  }
+
+  .success-icon-box svg {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: #ff4500; /* Signature theme primary color */
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .success-container h2 {
+    color: #2d3748;
+    font-size: 26px;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.02em;
+  }
+
+  .success-container p {
+    color: #718096;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 32px 0;
+  }
+
+  /* Action Buttons Block */
+  .action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn-theme-primary {
+    background-color: #ff4500 !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(255, 69, 0, 0.15);
+  }
+
+  .btn-theme-primary:hover {
+    background-color: #e03d00 !important;
+    transform: translateY(-1px);
+  }
+
+  .btn-theme-secondary {
+    background-color: transparent !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #4a5568 !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 24px;
+    border-radius: 6px;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+  }
+
+  .btn-theme-secondary:hover {
+    background-color: #f7fafc !important;
+    border-color: #cbd5e0 !important;
+    color: #2d3748 !important;
+  }
+</style>
+
+<div class="container">
+  <div class="success-container">
+    
+    <!-- Vector Success Identity Node -->
+    <div class="success-icon-box">
+      <svg viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+
+    <h2>Payment Successful!</h2>
+    <p>We are delighted to inform you that your payment has been received successfully. Your order is now being processed.</p>
+    
+    <!-- Navigation Interface Rails -->
+    <div class="action-stack">
+      <a href="/my-order" class="btn btn-theme-primary">
+        <i class="fa fa-truck" style="margin-right: 6px;"></i> View & Track Orders
+      </a>
+      <a href="/customer-home" class="btn btn-theme-secondary">
+        Continue Shopping
+      </a>
+    </div>
+
+  </div>
+</div>
+{% endblock content %}

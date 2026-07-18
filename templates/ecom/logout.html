@@ -1,0 +1,103 @@
+{% extends 'ecom/homebase.html' %}
+{% load static %}
+{% block content %}
+
+<style media="screen">
+  /* --- Logout View Container --- */
+  .logout-viewport {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh; /* Keeps card beautifully balanced on the vertical axis */
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+  }
+
+  /* --- Feedback Interface Card --- */
+  .logout-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    text-align: center;
+    max-width: 460px;
+    width: 100%;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+  }
+
+  /* Structural Visual Emblem Group */
+  .logout-icon-frame {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #ff6a00 0%, #ff4500 100%); /* Signature Red-Orange theme accent split */
+    color: #ffffff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 10px rgba(255, 69, 0, 0.25);
+  }
+
+  .logout-card h2 {
+    color: #3e454c; /* Dark charcoal tone matching navigation headers */
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  .logout-card p {
+    color: #718096;
+    font-size: 14px;
+    margin: 0 0 2rem 0;
+  }
+
+  /* --- Return Action Controls --- */
+  .action-redirect-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #3e454c;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+
+  .action-redirect-btn:hover {
+    background-color: #2d3237;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .action-redirect-btn:active {
+    transform: scale(0.98);
+  }
+</style>
+
+<div class="logout-viewport">
+  <div class="logout-card">
+    
+    <!-- Visual Status Confirmation Badge -->
+    <div class="logout-icon-frame">
+      <i class="fa fa-key"></i>
+    </div>
+
+    <!-- Alert Messaging Context -->
+    <h2>Logged Out Successfully</h2>
+    <p>Thank you for visiting. Your active session has been securely terminated.</p>
+
+    <!-- Quick Navigation Action Portal -->
+    <a href="/customerlogin" class="action-redirect-btn">
+      Log Back In Again
+    </a>
+
+  </div>
+</div>
+
+{% endblock content %}

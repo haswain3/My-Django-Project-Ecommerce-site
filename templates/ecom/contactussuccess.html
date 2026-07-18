@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Message Sent | Simple E-commerce</title>
+
+  <style media="screen">
+    /* Document Base Architecture */
+    body {
+      background-color: #f0f8ff; /* Consistent Aliceblue background */
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #2d3748;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Flexbox wrapper to guarantee footer is pushed to the bottom cleanly */
+    .main-content {
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1rem;
+    }
+
+    /* Modern Success Confirmation Card */
+    .success-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #ff4500; /* Primary Red-Orange accent border */
+      border-radius: 8px;
+      width: 100%;
+      max-width: 500px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Dynamic Visual Success Badge Icon */
+    .success-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      background-color: rgba(255, 69, 0, 0.08); /* Translucent theme tint */
+      color: #ff4500;
+      border-radius: 50%;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Clean Heading Scale */
+    .success-card h1 {
+      color: #1a202c;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0 0 0.75rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    /* Descriptive Text Paragraphs */
+    .success-card .lead-text {
+      font-size: 1.05rem;
+      color: #4a5568;
+      margin: 0 0 2rem 0;
+    }
+
+    .success-card .sub-text {
+      font-size: 0.9rem;
+      color: #718096;
+      border-top: 1px solid #edf2f7;
+      padding-top: 1.5rem;
+      margin: 0 0 1.5rem 0;
+    }
+
+    /* Primary Red-Orange Navigation Home Button Trigger */
+    .btn-home {
+      border: none;
+      border-radius: 6px;
+      padding: 0.75rem 2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: #ff4500;
+      color: #ffffff !important;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 4px 6px -1px rgba(255, 69, 0, 0.2);
+    }
+
+    .btn-home:hover {
+      background: #e03d00;
+      transform: translateY(-1px);
+    }
+
+    .btn-home:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  {% include "ecom/navbar.html" %}
+
+  <!-- Core Content Wrapper Frame -->
+  <main class="main-content">
+    <div class="success-card">
+      
+      <!-- Visual Confirmation Indicator Badge -->
+      <div class="success-icon-wrap">
+        <span class="glyphicon glyphicon-ok"></span>
+      </div>
+
+      <h1>Message Sent Successfully!</h1>
+      <p class="lead-text">We appreciate your feedback and will respond to you soon.</p>
+      
+      <p class="sub-text">In the meantime, feel free to keep exploring our catalog.</p>
+      
+      <a class="btn-home" href="/" role="button">
+        <span class="glyphicon glyphicon-home" style="margin-right: 8px; font-size: 0.85rem;"></span> Back Home
+      </a>
+
+    </div>
+  </main>
+
+  {% include "ecom/footer.html" %}
+
+</body>
+
+</html>

@@ -1,0 +1,204 @@
+{% extends 'ecom/admin_base.html' %}
+{% load static %}
+
+{% block content %}
+<style media="screen">
+  body {
+    background-color: #f0f8ff; /* Cohesive Aliceblue Application Backdrop */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .admin-table-container {
+    margin-top: 40px;
+    margin-bottom: 40px;
+  }
+
+  /* --- Refactored Panel Card Framework --- */
+  .custom-panel {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+  }
+
+  .custom-panel-header {
+    background-color: #3e454c; /* Signature Dark Charcoal Shield Header */
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .custom-panel-title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge-count {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  /* --- Responsive Data Grid Structure --- */
+  .table-responsive-wrapper {
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .custom-table {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+    background-color: #ffffff;
+  }
+
+  .custom-table th {
+    background-color: #f7fafc;
+    color: #4a5568;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 14px 20px;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: left;
+  }
+
+  .custom-table td {
+    padding: 14px 20px;
+    font-size: 14px;
+    color: #2d3748;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf2f7;
+  }
+
+  .custom-table tbody tr:hover {
+    background-color: #f8fafc;
+  }
+
+  /* --- Profile Picture Render Matrix --- */
+  .customer-profile-avatar {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #e2e8f0;
+    background-color: #edf2f7;
+  }
+
+  /* --- Unified Action Controller Blocks --- */
+  .action-button-group {
+    display: flex;
+    gap: 6px;
+  }
+
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: none;
+    color: #ffffff !important;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+    text-decoration: none !important;
+  }
+
+  .btn-action-edit {
+    background-color: #3182ce; /* Primary Slate Blue Utility Control */
+  }
+
+  .btn-action-edit:hover {
+    background-color: #2b6cb0;
+    transform: translateY(-1px);
+  }
+
+  .btn-action-delete {
+    background-color: #ff4500; /* Re-mapped Danger to vibrant Red-Orange */
+  }
+
+  .btn-action-delete:hover {
+    background-color: #e03d00;
+    transform: translateY(-1px);
+  }
+</style>
+
+<div class="container admin-table-container">
+  <div class="custom-panel">
+    
+    <!-- Title Information Tracking Node -->
+    <div class="custom-panel-header">
+      <h2 class="custom-panel-title">
+        <i class="fa fa-users"></i> Total Customers Registered
+      </h2>
+      <span class="badge-count">{{ customers|length }} Active</span>
+    </div>
+
+    <!-- Scrollable Overflow Content Fence -->
+    <div class="table-responsive-wrapper">
+      <table class="custom-table" id="dev-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Profile Display</th>
+            <th>Contact Number</th>
+            <th>Delivery Address</th>
+            <th style="width: 100px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in customers %}
+          <tr>
+            <td style="font-weight: 600;">{{ c.get_name }}</td>
+            <td>
+              {% if c.profile_pic %}
+                <img src="{{ c.profile_pic.url }}" alt="Customer Avatar" class="customer-profile-avatar" />
+              {% else %}
+                <div class="customer-profile-avatar" style="display: flex; align-items: center; justify-content: center; font-size: 18px; color: #a0aec0; font-weight: bold;">
+                  {{ c.get_name|slice:":1" }}
+                </div>
+              {% endif %}
+            </td>
+            <td>{{ c.mobile }}</td>
+            <td style="color: #4a5568; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+              {{ c.address }}
+            </td>
+            <td>
+              <div class="action-button-group">
+                <a class="btn-action btn-action-edit" href="{% url 'update-customer' c.id %}" title="Modify Profile">
+                  <i class="fa fa-pencil"></i>
+                </a>
+                <a class="btn-action btn-action-delete" href="{% url 'delete-customer' c.id %}" title="Remove Customer">
+                  <i class="fa fa-trash"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" style="text-align: center; padding: 40px; color: #a0aec0;">
+              <i class="fa fa-folder-open" style="font-size: 24px; margin-bottom: 8px; display: block;"></i>
+              No customer user files found in the system registry database.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+{% endblock content %}

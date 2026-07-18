@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}
+<html lang="en" dir="ltr">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login - Simple E-commerce</title>
+  
+  <!-- Font Awesome for clean interface details -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style media="screen">
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f0f8ff; /* Cohesive Aliceblue backdrop */
+      color: #2d3748;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Modern Flexbox Auth Core Wrapper */
+    .auth-page-wrapper {
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1rem;
+    }
+
+    .login-card-panel {
+      width: 100%;
+      max-width: 420px;
+      background: #3E454C; /* Solid core Slate background */
+      padding: 3.5rem 2.5rem;
+      text-align: center;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.15);
+    }
+
+    .login-card-panel h1 {
+      color: #ffffff;
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin: 0 0 2rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    /* --- Form Field Control Integration Architecture --- */
+    .form-group-row {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    /* Form-control styling applied directly via render_field template tags */
+    .login-card-panel .form-control {
+      width: 100%;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 0 16px;
+      box-sizing: border-box;
+      outline: none;
+      color: #ffffff;
+      font-size: 15px;
+      border-radius: 8px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      text-align: left; /* Shift text to natural readable layout orientation */
+    }
+
+    .login-card-panel .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .login-card-panel .form-control:focus {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #ff4500; /* Distinct Red-Orange focus boundary ring */
+      box-shadow: 0 0 0 3px rgba(255, 69, 0, 0.2);
+    }
+
+    /* --- Premium Theme Submission Trigger --- */
+    .btn-submit-action {
+      width: 100%;
+      height: 46px;
+      background-color: #ff4500; /* Theme Accent Brand Color */
+      border: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-submit-action:hover {
+      background-color: #e03d00;
+    }
+
+    .btn-submit-action:active {
+      transform: scale(0.99);
+    }
+
+    /* Layout Sub-Link Trays */
+    .form-footer-routing {
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.5rem;
+    }
+
+    .form-footer-routing a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.15s ease;
+    }
+
+    .form-footer-routing a:hover {
+      color: #ff4500;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  {% include "ecom/navbar.html" %}
+
+  <!-- Core Content Row Frame -->
+  <main class="auth-page-wrapper">
+    <div class="login-card-panel">
+      
+      <form method="post" autocomplete="off">
+        {% csrf_token %}
+        <h1>Customer Login</h1>
+        
+        <!-- Input Row 1: Username -->
+        <div class="form-group-row">
+          {% render_field form.username class="form-control" placeholder="Username" autocomplete="off" %}
+        </div>
+        
+        <!-- Input Row 2: Password -->
+        <div class="form-group-row">
+          {% render_field form.password class="form-control" placeholder="Password" %}
+        </div>
+
+        <!-- Submission Trigger -->
+        <button type="submit" class="btn-submit-action">Login</button>
+        
+        <!-- Contextual Support Route Actions Links Tray -->
+        <div class="form-footer-routing">
+          <a href="/signup" style="margin-right: 15px;"><i class="fa fa-user-plus"></i> Create Account</a>
+          <a href="/password-reset"><i class="fa fa-lock"></i> Forgot Password?</a>
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  {% include "ecom/footer.html" %}
+
+</body>
+</html>

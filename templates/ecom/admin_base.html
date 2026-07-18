@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <title>Admin Panel - Ecommerce</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+<head>
+  <style type="text/css">
+    /* Core Layout & Typography Base */
+    body {
+      background-color: #f0f8ff; /* Aliceblue base background */
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #2d3748;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bs-example {
+      margin: 0;
+    }
+
+    /* Cleaned Up Modern Navigation Bar */
+    .navbar-custom {
+      background-color: #ffffff !important; /* Crisp white navbar container */
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .navbar-brand-custom {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ff4500 !important; /* Brand Red-Orange focal point */
+    }
+
+    /* High-Visibility Nav Links */
+    .navbar-custom .nav-link {
+      color: #4a5568 !important;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem !important;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .navbar-custom .nav-link:hover {
+      color: #ff4500 !important; /* Subtle hover transition */
+      background-color: rgba(255, 69, 0, 0.05);
+    }
+
+    /* Target Layout Body Slot spacing */
+    .content-wrapper {
+      flex-grow: 1;
+      padding-top: 5.5rem; /* Replaces heavy <br> spacer hacks safely */
+      padding-bottom: 3rem;
+    }
+
+    /*---------------------------------------
+       Social & Footer Section
+    -----------------------------------------*/
+    footer {
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 2rem 0;
+      margin-top: auto;
+    }
+
+    #ftr {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.875rem;
+      color: #718096;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    /* Unified icon sizing using brand colors natively */
+    .fa-custom {
+      font-size: 1.25rem;
+      width: 42px;
+      height: 42px;
+      line-height: 42px;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 8px;
+      color: #ffffff;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .fa-custom:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .fa-facebook { background-color: #3b5998; }
+    .fa-whatsapp { background-color: #25d366; }
+    .fa-twitter  { background-color: #1da1f2; } /* Updated to modern bird hex brand */
+    .fa-instagram { background-color: #e1306c; } /* Updated to a cleaner Instagram accent hex */
+  </style>
+</head>
+
+<body>
+
+  <div class="bs-example">
+    <nav class="navbar navbar-expand-md navbar-light fixed-top navbar-custom">
+      <a href="/" class="navbar-brand navbar-brand-custom">Admin Panel</a>
+      
+      <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse" style="border: none;">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+        <div class="navbar-nav">
+          <a href="/view-customer" class="nav-item nav-link">Customer</a>
+          <a href="/admin-view-booking" class="nav-item nav-link">View Orders</a>
+          <a href="/admin-products" class="nav-item nav-link">Manage Products</a>
+        </div>
+
+        <div class="navbar-nav navbar-right">
+          <a href="/logout" class="nav-item nav-link" style="color: #e53e3e !important;">Logout</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- content start-->
+  <main class="content-wrapper">
+    {% block content %}
+    {% endblock content %}
+  </main>
+  <!-- content end-->
+
+  <footer>
+    <div id="ftr">
+      <div class="social-links">
+        <a href="#" class="fa fa-facebook fa-custom"></a>
+        <a href="#" class="fa fa-whatsapp fa-custom"></a>
+        <a href="#" class="fa fa-twitter fa-custom"></a>
+        <a href="#" class="fa fa-instagram fa-custom"></a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Simple E-commerce. All rights reserved.</p>
+    </div>
+  </footer>
+
+<br><br><br><br><br><br><br><br>
+  <!-- <footer>
+    <p>
+      <a id="ftr" href="#" class="fa fa-facebook"></a>
+      <a id="ftr" href="#" class="fa fa-whatsapp"></a>
+      <a id="ftr" href="#" class="fa fa-instagram"></a>
+      <a id="ftr" href="#" class="fa fa-twitter"></a>
+    </p>
+
+    <br>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 col-sm-12">
+          <div style="color:#ffffff;" class="wow fadeInUp footer-copyright">
+            <p>
+              Copyright &copy; 2022 Developed by Sumit Kumar </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer> -->
+  <!--
+  developed By : sumit kumar
+  -->
+</body>
+</html>

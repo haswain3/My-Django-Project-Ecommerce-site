@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Invoice - Simple E-commerce</title>
+  <style>
+    /* xhtml2pdf Page Definitions */
+    @page {
+      size: A4;
+      margin: 1.5cm;
+      frame footer {
+        -pdf-frame-content: footerContent;
+        bottom: 1cm;
+        left: 1.5cm;
+        right: 1.5cm;
+        height: 1cm;
+      }
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: #2d3748;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .invoice-container {
+      background-color: #ffffff;
+    }
+
+    /* Core Document Header Layout */
+    .invoice-header-table {
+      width: 100%;
+      margin-bottom: 25px;
+      border-bottom: 3px solid #ff4500; /* Cohesive theme branding ring */
+      padding-bottom: 15px;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: bold;
+      color: #1a202c;
+    }
+
+    .meta-details {
+      text-align: right;
+      font-size: 13px;
+      color: #718096;
+    }
+
+    /* Primary Meta Detail Component Blocks */
+    .section-heading {
+      background-color: #f7fafc;
+      border-left: 3px solid #ff4500;
+      padding: 6px 12px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #2d3748;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .details-table {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .details-table td {
+      padding: 8px 12px;
+      vertical-align: top;
+      width: 50%;
+    }
+
+    .label-text {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #a0aec0;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .value-text {
+      font-size: 13px;
+      color: #2d3748;
+    }
+
+    /* Line Itemization Framework */
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .items-table th {
+      background-color: #2d3748;
+      color: #ffffff;
+      text-align: left;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .items-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .product-img {
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      object-fit: cover;
+    }
+
+    .price-text {
+      font-size: 15px;
+      font-weight: bold;
+      color: #ff4500;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      background-color: #edf2f7;
+      color: #2d3748;
+      font-weight: bold;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    #footerContent {
+      text-align: center;
+      font-size: 10px;
+      color: #a0aec0;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="invoice-container">
+    
+    <!-- Branding Row -->
+    <table class="invoice-header-table">
+      <tr>
+        <td class="brand-title">Simple E-Commerce</td>
+        <td class="meta-details">
+          <strong>Order Date:</strong> {{ orderDate }}
+        </td>
+      </tr>
+    </table>
+
+    <!-- Customer Section Header -->
+    <div class="section-heading">Customer & Shipping Information</div>
+    
+    <table class="details-table">
+      <tr>
+        <td>
+          <div class="label-text">Customer Name</div>
+          <div class="value-text">{{ customerName }}</div>
+          <br>
+          <div class="label-text">Email Address</div>
+          <div class="value-text">{{ customerEmail }}</div>
+        </td>
+        <td>
+          <div class="label-text">Contact Number</div>
+          <div class="value-text">{{ customerMobile }}</div>
+          <br>
+          <div class="label-text">Shipping Address</div>
+          <div class="value-text">{{ shipmentAddress }}</div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Product Grid Breakdown Header -->
+    <div class="section-heading">Order Items</div>
+
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th style="width: 15%;">Image</th>
+          <th style="width: 55%;">Product Details</th>
+          <th style="width: 30%; text-align: right;">Total Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            {% if product_image %}
+              <!-- Safe fallback option using your clean model absolute media paths directly -->
+              <img class="product-img" src="{{ product_image.path }}" alt="Product Image" height="50" width="50" />
+            {% else %}
+              <div style="width: 50px; height: 50px; background: #e2e8f0; border-radius: 4px;"></div>
+            {% endif %}
+          </td>
+          <td>
+            <div style="font-weight: bold; font-size: 14px; color: #1a202c; margin-bottom: 4px;">{{ productName }}</div>
+            <div style="color: #718096; font-size: 12px;">{{ productDescription }}</div>
+          </td>
+          <td style="text-align: right;">
+            <div class="price-text">${{ productPrice }}</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Fulfillment Properties Header -->
+    <div class="section-heading">Fulfillment Status</div>
+    <table class="details-table">
+      <tr>
+        <td>
+          <div class="label-text">Current Status</div>
+          <div class="status-badge">{{ orderStatus }}</div>
+        </td>
+      </tr>
+    </table>
+
+  </div>
+
+  <!-- Footprint Element Block Layout for target frame parsing -->
+  <div id="footerContent">
+    Thank you for your business! If you have questions about this order, contact support.
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<html>
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Simple E-commerce</title>
+
+  <!-- Core Dependencies maintained safely -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+
+  <style>
+    /* Document Base Sticky-Footer Layout System */
+    body {
+      background-color: #f0f8ff; /* Clean global Aliceblue backdrop */
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #2d3748;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+
+    /* Core Content Block Engine */
+    .main-view-wrapper {
+      flex: 1 0 auto;
+    }
+
+    /* Premium Navigation Header Bar Layout */
+    .site-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      padding: 1rem 0;
+    }
+
+    .header-flex-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* Brand Logo Link Typography */
+    .brand-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1a202c !important;
+      text-decoration: none !important;
+      letter-spacing: -0.03em;
+    }
+    
+    .brand-logo span {
+      color: #ff4500; /* Distinctive Red-Orange Brand Tag */
+    }
+
+    /* Search Utility Form Bar Component */
+    .search-form-wrapper {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .search-input-group {
+      display: flex;
+      width: 100%;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input-group:focus-within {
+      border-color: #ff4500;
+      box-shadow: 0 0 0 3px rgba(255, 69, 0, 0.15);
+    }
+
+    .search-field {
+      border: none !important;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      width: 100%;
+      outline: none;
+      color: #2d3748;
+    }
+
+    .search-btn {
+      background-color: #f7fafc;
+      border: none;
+      border-left: 1px solid #e2e8f0;
+      padding: 0 1.5rem;
+      color: #718096;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .search-btn:hover {
+      background-color: #edf2f7;
+      color: #ff4500;
+    }
+
+    /* Navigation Menu Links Track */
+    .nav-actions-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-link-item {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #4a5568 !important;
+      text-decoration: none !important;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link-item:hover {
+      color: #ff4500 !important;
+    }
+
+    /* Dedicated Interactive Shopping Cart Trigger Button */
+    .header-cart-trigger {
+      background-color: #ff4500; /* Primary Red-Orange */
+      color: #ffffff !important;
+      text-decoration: none !important;
+      padding: 0.75rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 4px 6px -1px rgba(255, 69, 0, 0.15);
+    }
+
+    .header-cart-trigger:hover {
+      background-color: #e03d00;
+      transform: translateY(-1px);
+    }
+
+    .header-cart-counter {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    /* Structured Institutional Platform Footer */
+    .site-footer {
+      background-color: #1a202c; /* Midnight gray base */
+      color: #a0aec0;
+      padding: 3.5rem 0 2rem 0;
+      margin-top: auto;
+      border-top: 1px solid #2d3748;
+    }
+
+    .social-links-track {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-icon-anchor {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      color: #ffffff !important;
+      font-size: 1.25rem;
+      text-decoration: none !important;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .social-icon-anchor:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .brand-fb { background-color: #1877f2; }
+    .brand-wa { background-color: #25d366; }
+    .brand-ig { background-color: #e1306c; }
+    .brand-tw { background-color: #1da1f2; }
+
+    .footer-divider {
+      border-top: 1px solid #2d3748;
+      margin: 2rem 0;
+    }
+
+    .copyright-statement {
+      text-align: center;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #718096;
+      margin: 0;
+    }
+
+    /* Clean Responsive View Adjustments */
+    @media (max-width: 768px) {
+      .header-flex-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .search-form-wrapper {
+        max-width: 100%;
+        order: 3;
+      }
+      .nav-actions-wrapper {
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Premium Application Header Bar -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-flex-container">
+        
+        <!-- Brand Signature Identity -->
+        <a href="/" class="brand-logo">Simple<span>Ecommerce</span></a>
+
+        <!-- Consolidated Modular Search Engine Layout -->
+        <div class="search-form-wrapper">
+          <form action="/search" method="get">
+            <div class="search-input-group">
+              <input class="search-field" type="search" placeholder="Search for products, brands and more..." name="query" id="query" required>
+              <button class="search-btn" type="submit">
+                <i class="fa fa-search"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Navigation Infrastructure & Quick Links -->
+        <div class="nav-actions-wrapper">
+          <nav>
+            <ul class="nav-menu-list">
+              <li><a class="nav-link-item" href="/my-order">Track Orders</a></li>
+              <li><a class="nav-link-item" href="/my-profile">Profile</a></li>
+              <li><a class="nav-link-item" href="/logout"><i class="fa fa-sign-out"></i></a></li>
+            </ul>
+          </nav>
+
+          <!-- Core Action Shopping Cart Pill Trigger -->
+          <a class="header-cart-trigger" href="/cart">
+            <i class="fa fa-shopping-cart"></i> Cart 
+            <span class="header-cart-counter">{{ product_count_in_cart }}</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Principal Dynamic Content Target Area Block Frame -->
+  <main class="main-view-wrapper">
+    {% block content %}
+    {% endblock content %}
+  </main>
+
+  <!-- Re-architected Modular Corporate Footer Block -->
+  <footer class="site-footer">
+    <div class="container">
+      
+      <!-- Normalized Rounded Vector Icon Tracking -->
+      <div class="social-links-track">
+        <a href="#" class="social-icon-anchor brand-fb" title="Facebook"><i class="fa fa-facebook"></i></a>
+        <a href="#" class="social-icon-anchor brand-wa" title="WhatsApp"><i class="fa fa-whatsapp"></i></a>
+        <a href="#" class="social-icon-anchor brand-ig" title="Instagram"><i class="fa fa-instagram"></i></a>
+        <a href="#" class="social-icon-anchor brand-tw" title="Twitter"><i class="fa fa-twitter"></i></a>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <!-- Legal & Architecture Context Notes -->
+      <p class="copyright-statement">
+        Ecommerce Platform Engine running securely on Python & Django Framework Architecture.<br>
+        &copy; 2026 Developed By Sumit Kumar. All Rights Reserved.
+      </p>
+      
+    </div>
+  </footer>
+
+</body>
+</html>

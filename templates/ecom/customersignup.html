@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Sign Up - Simple E-commerce</title>
+    
+    <style media="screen">
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        background-color: #f0f8ff; /* Cohesive backdrop */
+        color: #2d3748;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* Flexbox layout container to push footer down naturally */
+      .auth-page-wrapper {
+        flex: 1 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1rem;
+      }
+
+      .signup-card-panel {
+        width: 100%;
+        max-width: 460px;
+        background: #3E454C; /* Dark gray form container */
+        padding: 3rem 2.5rem;
+        text-align: center;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.15);
+      }
+
+      .signup-card-panel h1 {
+        color: #ffffff;
+        font-size: 1.85rem;
+        font-weight: 700;
+        margin: 0 0 2rem 0;
+        letter-spacing: -0.02em;
+      }
+
+      .form-group-row {
+        margin-bottom: 1.25rem;
+        text-align: left;
+      }
+
+     
+      .signup-card-panel .form-control {
+        width: 100%;
+        height: 46px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        padding: 0 16px;
+        box-sizing: border-box;
+        outline: none;
+        color: #ffffff;
+        font-size: 15px;
+        border-radius: 8px;
+        transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .signup-card-panel .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .signup-card-panel .form-control:focus {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #ff4500; /* Red-Orange focus match */
+        box-shadow: 0 0 0 3px rgba(255, 69, 0, 0.2);
+      }
+
+      /* Specific file upload field label and styling adjustments */
+      .file-input-label {
+        display: block;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 14px;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      .signup-card-panel input[type="file"].form-control {
+        padding-top: 8px; /* Alignment for file choice buttons */
+        cursor: pointer;
+      }
+
+      /* Red-Orange Submit Action Button */
+      .btn-submit-action {
+        width: 100%;
+        height: 46px;
+        background-color: #ff4500;
+        border: none;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 1.5rem;
+        transition: background-color 0.15s ease, transform 0.1s ease;
+      }
+
+      .btn-submit-action:hover {
+        background-color: #e03d00;
+      }
+
+      .btn-submit-action:active {
+        transform: scale(0.99);
+      }
+
+      .form-footer-routing {
+        margin-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1.5rem;
+      }
+
+      .form-footer-routing a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.15s ease;
+      }
+
+      .form-footer-routing a:hover {
+        color: #ff4500;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+
+    {% include "ecom/navbar.html" %}
+
+    <main class="auth-page-wrapper">
+      <div class="signup-card-panel">
+        
+        <form method="post" enctype="multipart/form-data" autocomplete="off">
+          {% csrf_token %}
+          <h1>Customer Sign Up</h1>
+          
+          <div class="form-group-row">
+            {% render_field userForm.first_name class="form-control" placeholder="First Name" %}
+          </div>
+          
+          <div class="form-group-row">
+            {% render_field userForm.last_name class="form-control" placeholder="Last Name" %}
+          </div>
+          
+          <div class="form-group-row">
+            {% render_field userForm.username class="form-control" placeholder="Username" autocomplete="off" %}
+          </div>
+          
+          <div class="form-group-row">
+            {% render_field userForm.password class="form-control" placeholder="Password" type="password" %}
+          </div>
+          
+          <div class="form-group-row">
+            {% render_field customerForm.address class="form-control" placeholder="Address" %}
+          </div>
+          
+          <div class="form-group-row">
+            {% render_field customerForm.mobile class="form-control" placeholder="Contact" %}
+          </div>
+          
+          <div class="form-group-row">
+            <label class="file-input-label" for="id_profile_pic">Profile Picture</label>
+            {% render_field customerForm.profile_pic class="form-control" %}
+          </div>
+
+          <button type="submit" class="btn-submit-action">Create Account</button>
+          
+          <div class="form-footer-routing">
+            <a href="/customerlogin">Already have an account? Login here</a>
+          </div>
+        </form>
+
+      </div>
+    </main>
+
+    {% include "ecom/footer.html" %}
+
+  </body>
+</html>
